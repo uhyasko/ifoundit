@@ -1,6 +1,6 @@
 # ifoundit
 
-A browser extension for Chrome, Edge, Firefox and other major browsers that finds copies of paywalled papers when Unpaywall comes up empty. -plz, some1 add sci-hub, anna'sarchive, arxiv (lmk!!)
+A browser extension for Chrome, Edge, Firefox and other major browsers that sources copies of paywalled papers from all paywall bypassers. -plz, some1 add sci-hub, anna'sarchive, arxiv (lmk!!)
 
 Click the toolbar button on an article page. ifoundit reads the DOI from the page's citation metadata, then checks several open-access databases at the same time:
 
