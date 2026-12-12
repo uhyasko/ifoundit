@@ -1,4 +1,4 @@
-import { extractDoi, crossrefMeta, findCopies, fallbackLinks, authorEmail, SOURCES, DEFAULT_SETTINGS } from './lib.js';
+import { extractDoi, crossrefMeta, findCopies, fallbackLinks, authorEmail, authorEmailParts, webmailCompose, SOURCES, DEFAULT_SETTINGS } from './lib.js';
 import { scanPage } from './scan.js';
 
 const ext = globalThis.browser ?? globalThis.chrome;
@@ -122,13 +122,49 @@ async function run(doi, page, settings) {
   const fb = $('fallback-links');
   fb.replaceChildren();
   for (const f of fallbackLinks({ doi, meta, page }, settings)) fb.append(linkCard(f.url, f.label));
-  fb.append(linkCard(authorEmail({ doi, meta, page }, settings), page.authorEmail ? 'Email the corresponding author' : 'Draft an email to the author'));
+  fb.append(emailRow({ doi, meta, page }, settings));
   if (!settings.proxyPrefix && !settings.resolverBase) {
     const setup = el('a', { href: '#', textContent: 'Set up your library (step-by-step guide)' });
     setup.addEventListener('click', (e) => { e.preventDefault(); openPage('options.html#library-help'); });
     fb.append(el('li', { className: 'setup-library' }, 'At a university or hospital? ', setup));
   }
   $('fallback').hidden = false;
+}
+
+// The author-request email: one row, with a button for each way people actually send email.
+// A plain mailto: link does nothing on computers with no email app set up, so webmail comes first.
+function emailRow(article, settings) {
+  const web = webmailCompose(article, settings);
+  const { to, subject, body } = authorEmailParts(article, settings);
+  const webBtn = (url, text, title) => el('a', { className: 'button mini', href: url, target: '_blank', rel: 'noopener noreferrer', textContent: text, title });
+
+  // No target here: the popup hands mailto: to the email app without opening an empty tab.
+  const app = el('a', { className: 'button mini', href: authorEmail(article, settings), textContent: 'Email app', title: 'Open in your computer\'s email app (Outlook, Mail…)' });
+
+  const copy = el('button', { type: 'button', className: 'button mini', textContent: 'Copy text', title: 'Copy the email to paste anywhere' });
+  copy.addEventListener('click', async () => {
+    const text = `${to ? `To: ${to}\n` : ''}Subject: ${subject}\n\n${body}`;
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch {
+      // Older way, for when the browser refuses the clipboard API.
+      const area = el('textarea', { value: text });
+      area.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(area);
+      area.select();
+      ok = document.execCommand('copy');
+      area.remove();
+    }
+    copy.textContent = ok ? 'Copied!' : 'Copy failed';
+    setTimeout(() => { copy.textContent = 'Copy text'; }, 1800);
+  });
+
+  return el('li', { className: 'email-row' },
+    el('span', { className: 'label', textContent: article.page?.authorEmail ? 'Email the corresponding author' : 'Draft an email to the author' }),
+    el('span', { className: 'sub', textContent: to ? `to ${to} · open the draft in:` : 'a polite request for a copy. open the draft in:' }),
+    el('span', { className: 'email-actions' },
+      webBtn(web.gmail, 'Gmail', 'Open the draft in Gmail'),
+      webBtn(web.outlook, 'Outlook', 'Open the draft in Outlook on the web (school or work accounts)'),
+      app, copy));
 }
 
 function openPage(file) {

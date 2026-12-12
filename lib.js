@@ -340,7 +340,7 @@ export function fallbackLinks({ doi, meta, page }, settings) {
 export const BADGE_SOURCES = ['unpaywall', 'openalex', 'europepmc'];
 
 /** A polite request for a copy, addressed to the corresponding author when the page lists one. */
-export function authorEmail({ doi, meta, page }, settings) {
+export function authorEmailParts({ doi, meta, page }, settings) {
   const title = meta?.title || page?.title || 'your paper';
   const to = page?.authorEmail || '';
   const name = settings.myName ? `\n\nBest regards,\n${settings.myName}` : '\n\nBest regards,';
@@ -349,7 +349,24 @@ export function authorEmail({ doi, meta, page }, settings) {
     `Dear author,\n\nI came across your paper "${title}" (https://doi.org/${doi}) ` +
     `but I don't have access to it through a subscription. ` +
     `Would you be willing to share a copy, such as your accepted manuscript?\n\nThank you for your time.${name}`;
+  return { to, subject, body };
+}
+
+/** Opens in the computer's email app. Only works when one is set up. */
+export function authorEmail(article, settings) {
+  const { to, subject, body } = authorEmailParts(article, settings);
   return `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+/** The same draft as a compose window in Gmail or Outlook on the web, which need no email app. */
+export function webmailCompose(article, settings) {
+  const { to, subject, body } = authorEmailParts(article, settings);
+  // encodeURIComponent writes spaces as %20; some webmail shows the "+" from URLSearchParams literally.
+  const q = (pairs) => Object.entries(pairs).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+  return {
+    gmail: `https://mail.google.com/mail/?${q({ view: 'cm', fs: '1', to, su: subject, body })}`,
+    outlook: `https://outlook.office.com/mail/deeplink/compose?${q({ to, subject, body })}`,
+  };
 }
 
 export const DEFAULT_SETTINGS = {
