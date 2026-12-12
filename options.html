@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ifoundit settings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+  <div class="page-wrap">
+    <div class="page-head">
+      <div class="brand">
+        <img class="logo" src="icons/icon-128.png" alt="">
+        ifoundit - settings
+      </div>
+      <a href="welcome.html">Getting started</a>
+    </div>
+    <h1>Settings</h1>
+    <p class="lead">Everything here is optional and stays in your browser.</p>
+
+    <form id="settings">
+      <div class="card">
+        <h2>Search sources<button type="button" class="tip" data-tip="Some databases ask for an email or a free key. Without them, ifoundit still works, with fewer lookups per day." aria-label="About search sources">?</button></h2>
+
+        <label for="email">Email for Unpaywall<button type="button" class="tip" data-tip="Unpaywall is a free database of legal open-access papers. It asks for an email so it can contact you if something goes wrong. No account, no password, no newsletters. Your email goes only to Unpaywall and is saved in your browser. Leave it empty and ifoundit just skips Unpaywall. still searches the other sources, but you may miss some copies that only Unpaywall knows about." aria-label="Why Unpaywall needs an email">?</button></label>
+        <p>Unpaywall asks callers for an email address. Leave empty to skip Unpaywall.</p>
+        <input id="email" type="email" autocomplete="email" placeholder="you@example.org">
+
+        <label for="openalexKey">OpenAlex API key</label>
+        <p>Free from openalex.org. Without one, OpenAlex allows a small number of lookups per day.</p>
+        <input id="openalexKey" autocomplete="off">
+
+        <label for="coreKey">CORE API key</label>
+        <p>Free from core.ac.uk/services/api. CORE works without one, but with a very low daily limit.</p>
+        <input id="coreKey" autocomplete="off">
+
+        <label>Sources to check</label>
+        <p>Turn off any you don't want ifoundit to ask.</p>
+        <div id="toggles" class="toggles"></div>
+      </div>
+
+      <div class="card">
+        <h2>Your library<button type="button" class="tip" data-tip="Not sure what to enter? Ask a librarian, or look in Google Scholar's Settings → Library links, which shows your library's link resolver." aria-label="About library links">?</button></h2>
+        <p class="help">If you're at a university or hospital, these add links to your library's own access. Not affiliated with one? Leave these empty.</p>
+
+        <details class="howto" id="library-help">
+          <summary>New to this? How to find these links, step by step</summary>
+          <div class="howto-body">
+            <p><strong>What these are, in plain words.</strong> Your university or hospital pays for journal subscriptions. A <em>proxy link</em> makes the publisher's site recognize you as a member after you log in with your usual school or work account, even from home. A <em>Find It link</em> (link resolver) checks every database your library subscribes to and takes you to whichever one has the paper. You only need one of them, but both is best.</p>
+
+            <h3>1. Find your proxy prefix</h3>
+            <ol>
+              <li><strong>Open your library's website</strong> (search for "<em>your institution</em> library") and find the list of databases, usually called <em>Databases A–Z</em> or <em>E-resources</em>.</li>
+              <li><strong>Right-click any database link</strong> (JSTOR, PubMed, ScienceDirect…) and choose <em>Copy link address</em>. Paste it somewhere to look at it.</li>
+              <li><strong>Copy everything up to and including <code>url=</code></strong>. That part is your prefix. Common shapes:
+                <ul>
+                  <li>EZproxy (most US/Canadian/Australian universities and US hospitals): <code>https://login.ezproxy.<em>uni</em>.edu/login?url=</code></li>
+                  <li>OpenAthens (most UK universities and the NHS): <code>https://go.openathens.net/redirector/<em>uni</em>.ac.uk?url=</code></li>
+                </ul>
+              </li>
+              <li><strong>Paste it into "Library proxy prefix" below</strong> and click <em>Test</em>. You should see your library's login page, then the example article.</li>
+            </ol>
+            <p class="tipline">Can't spot it? Search the web for "<em>your library</em> proxy bookmarklet" or "off-campus access". Many libraries publish the prefix on that page.</p>
+
+            <h3>2. Find your "Find It" (link resolver) address</h3>
+            <ol>
+              <li><strong>Open <a href="https://scholar.google.com/scholar_settings" target="_blank" rel="noopener">Google Scholar → Settings → Library links</a></strong>, search for your institution, tick it and save.</li>
+              <li><strong>Search Scholar for any paper.</strong> Next to results you'll now see a link like <em>Find It @ <em>Your Uni</em></em> or <em>Get It</em>.</li>
+              <li><strong>Right-click that link → Copy link address</strong>, then keep only the part <strong>before the <code>?</code></strong>. Common shapes:
+                <ul>
+                  <li>Alma: <code>https://<em>uni</em>.alma.exlibrisgroup.com/view/uresolver/<em>01UNI_INST</em>/openurl</code></li>
+                  <li>SFX: <code>https://sfx.<em>uni</em>.edu/sfx_local</code></li>
+                  <li>360 Link: <code>https://<em>xx1xx2xx</em>.search.serialssolutions.com/</code></li>
+                </ul>
+              </li>
+              <li><strong>Paste it into "Link resolver address" below</strong> and click <em>Test</em>.</li>
+            </ol>
+
+            <h3>3. Interlibrary loan (optional)</h3>
+            <p>If your library can't get a paper, interlibrary loan borrows it from another library, usually for free. Search for "<em>your library</em> interlibrary loan". If the request page address contains <code>illiad.dll</code>, your address is that part followed by <code>/OpenURL</code>, as in the example below.</p>
+
+            <h3>At a hospital?</h3>
+            <p>Hospital libraries work the same way, but often have their own login. NHS staff in England can register for a free OpenAthens account at <a href="https://openathens.nice.org.uk" target="_blank" rel="noopener">openathens.nice.org.uk</a>. Elsewhere, ask your medical or health-sciences librarian: "What's our proxy prefix and link resolver address?" They hear this question often and can answer in a minute.</p>
+          </div>
+        </details>
+
+        <label for="proxyPrefix">Library proxy prefix</label>
+        <p>For example <code>https://login.proxy.example.edu/login?url=</code>. Adds an "Open through my library" link.</p>
+        <div class="field-row">
+          <input id="proxyPrefix" type="url" autocomplete="off" placeholder="https://login.ezproxy.yourschool.edu/login?url=">
+          <button type="button" class="button secondary test-link" data-field="proxyPrefix">Test</button>
+        </div>
+
+        <label for="resolverBase">Link resolver (OpenURL) address</label>
+        <p>Often called "Find It", "Get It" or SFX, for example <code>https://example.alma.exlibrisgroup.com/view/uresolver/01EXAMPLE/openurl</code>. Adds a "Find it at my library" link.</p>
+        <div class="field-row">
+          <input id="resolverBase" type="url" autocomplete="off">
+          <button type="button" class="button secondary test-link" data-field="resolverBase">Test</button>
+        </div>
+
+        <label for="illBase">Interlibrary loan OpenURL address</label>
+        <p>For ILLiad, usually <code>https://yourlibrary.illiad.oclc.org/illiad/illiad.dll/OpenURL</code>. Adds a "Request through interlibrary loan" link that fills in the article details.</p>
+        <div class="field-row">
+          <input id="illBase" type="url" autocomplete="off">
+          <button type="button" class="button secondary test-link" data-field="illBase">Test</button>
+        </div>
+        <p class="help" id="test-msg" role="status"></p>
+      </div>
+
+      <div class="card">
+        <h2>Toolbar badge<button type="button" class="tip" data-tip="A green number on the ifoundit icon tells you a free copy exists before you click." aria-label="About the toolbar badge">?</button></h2>
+        <label class="check"><input type="checkbox" id="badge"> Show how many free copies exist on article pages</label>
+        <p class="help">Off by default. When on, the browser asks to let ifoundit read the websites you visit. It only looks at citation tags on article pages, and then sends that article's DOI to Unpaywall, OpenAlex and Europe PMC. On other pages it sends nothing.</p>
+      </div>
+
+      <div class="card">
+        <h2>Emailing authors</h2>
+        <label for="myName">Your name</label>
+        <p>Used to sign the email asking an author for a copy.</p>
+        <input id="myName" autocomplete="name">
+      </div>
+
+      <div class="save-bar">
+        <button class="primary" type="submit">Save settings</button>
+        <span id="saved" role="status"></span>
+      </div>
+    </form>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

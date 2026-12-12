@@ -1,0 +1,294 @@
+/* ifoundit: classic 90s desktop-app look (gray bevels, navy title bars, teal desktop).
+   Light and dark follow the browser automatically. All colors live in the variables below. */
+:root {
+  color-scheme: light dark;
+  /* window chrome */
+  --face: #c0c0c0;        /* gray of windows, buttons, toolbars */
+  --hilite: #ffffff;      /* bevel: top-left outer edge */
+  --light: #dfdfdf;       /* bevel: top-left inner edge */
+  --shade: #808080;       /* bevel: bottom-right inner edge */
+  --dark: #0a0a0a;        /* bevel: bottom-right outer edge */
+  --window: #ffffff;      /* inside of text boxes and lists */
+  --fg: #000000;
+  --muted: #404040;
+  --desktop: #008080;     /* background behind the settings and welcome windows */
+  --title-a: #000080;     /* title bar gradient */
+  --title-b: #1084d0;
+  --title-fg: #ffffff;
+  --select: #000080;      /* hover / selected rows */
+  --select-fg: #ffffff;
+  --link: #0000ee;
+  --tooltip: #ffffe1;
+  --tooltip-fg: #000000;
+  --ok: #007a00;
+  --warn: #9a5b00;
+  --bad: #c00000;
+  --busy: #000080;        /* progress bar blocks */
+  font: 12px/1.4 "Microsoft Sans Serif", Tahoma, "MS Sans Serif", Geneva, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --face: #3a3c42;
+    --hilite: #7a7d85;
+    --light: #52555c;
+    --shade: #222327;
+    --dark: #000000;
+    --window: #1e1f23;
+    --fg: #e8e8e8;
+    --muted: #b4b4b4;
+    --desktop: #0f3536;
+    --title-a: #0c2266;
+    --title-b: #2e6bc9;
+    --title-fg: #ffffff;
+    --select: #2e5fc4;
+    --select-fg: #ffffff;
+    --link: #8ab4ff;
+    --tooltip: #44412b;
+    --tooltip-fg: #f3edc8;
+    --ok: #5fd35f;
+    --warn: #f0b542;
+    --bad: #ff7b72;
+    --busy: #4d86e6;
+  }
+}
+
+/* The four classic bevels, as reusable shadows */
+:root {
+  --raised: inset -1px -1px var(--dark), inset 1px 1px var(--hilite), inset -2px -2px var(--shade), inset 2px 2px var(--light);
+  --sunken: inset -1px -1px var(--hilite), inset 1px 1px var(--shade), inset -2px -2px var(--light), inset 2px 2px var(--dark);
+  --groove: inset 1px 1px var(--shade), inset -1px -1px var(--hilite), 1px 1px 0 var(--hilite), -1px -1px 0 var(--shade);
+  --thin-in: inset 1px 1px var(--shade), inset -1px -1px var(--hilite);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--fg); background: var(--face); }
+
+/* everything lowercase, for fun. delete these three rules to go back to normal capitals. */
+body { text-transform: lowercase; }
+::placeholder { text-transform: lowercase; }
+/* but never change what people type, or example addresses they copy (urls and keys can be case-sensitive) */
+input, textarea, code { text-transform: none; }
+button { text-transform: inherit; }
+
+a { color: var(--link); }
+a:hover { color: var(--link); text-decoration-thickness: 2px; }
+code { font: 11px/1.3 "Courier New", monospace; background: var(--window); box-shadow: var(--thin-in); padding: 0 3px; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 1px dotted var(--fg); outline-offset: -4px; }
+
+/* Classic scrollbars (Chrome/Edge) */
+::-webkit-scrollbar { width: 16px; height: 16px; }
+::-webkit-scrollbar-track { background: repeating-conic-gradient(var(--face) 0 25%, var(--hilite) 0 50%) 0 0 / 2px 2px; }
+::-webkit-scrollbar-thumb { background: var(--face); box-shadow: var(--raised); }
+::-webkit-scrollbar-button:single-button { display: block; height: 16px; width: 16px; background: var(--face); box-shadow: var(--raised); }
+
+/* ---------- Shared pieces ---------- */
+.brand { display: flex; align-items: center; gap: 5px; font-weight: 700; }
+.logo { width: 16px; height: 16px; flex: none; object-fit: contain; }
+
+/* Title bar: navy gradient strip at the top of each "window" */
+.titlebar, .popup header, .page-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  min-height: 22px; padding: 2px 3px 2px 4px;
+  background: linear-gradient(90deg, var(--title-a), var(--title-b)); color: var(--title-fg);
+}
+.page-head a, .popup header a { color: var(--title-fg); }
+.popup header .icon-btn { color: var(--fg); }
+
+/* Small square title-bar buttons (? / settings / close) */
+.icon-btn {
+  display: inline-grid; place-items: center; width: 18px; height: 16px; padding: 0;
+  border: 0; border-radius: 0; background: var(--face); color: var(--fg); box-shadow: var(--raised); cursor: pointer;
+}
+.icon-btn:active { box-shadow: var(--sunken); }
+.icon-btn:active svg { transform: translate(1px, 1px); }
+.icon-btn svg { width: 11px; height: 11px; }
+
+/* Buttons */
+button.primary, .button, .linkish.btnlike {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 75px; min-height: 23px; padding: 3px 12px;
+  border: 0; border-radius: 0; background: var(--face); color: var(--fg);
+  box-shadow: var(--raised); font: inherit; text-decoration: none; cursor: pointer;
+}
+button.primary { box-shadow: 0 0 0 1px var(--dark), var(--raised); font-weight: 700; } /* default button gets the extra black frame */
+button.primary:hover, .button:hover { color: var(--fg); }
+button.primary:active, .button:active { box-shadow: var(--sunken); padding: 4px 11px 2px 13px; }
+.button.secondary { font-weight: 400; }
+
+.linkish { border: 0; background: none; padding: 0; color: var(--link); font: inherit; cursor: pointer; text-decoration: underline; }
+
+/* Text boxes: white and sunken */
+input[type="text"], input[type="email"], input[type="url"], input:not([type]) {
+  width: 100%; min-width: 0; min-height: 23px; padding: 3px 5px; border: 0; border-radius: 0;
+  background: var(--window); color: var(--fg); box-shadow: var(--sunken); font: inherit;
+}
+input:focus { outline: none; }
+input[type="checkbox"] {
+  appearance: none; width: 13px; height: 13px; margin: 0; flex: none; vertical-align: -2px;
+  background: var(--window); box-shadow: var(--sunken); cursor: pointer; display: inline-grid; place-items: center;
+}
+input[type="checkbox"]:checked::after { content: "✓"; font: 700 11px/1 Arial, sans-serif; color: var(--fg); }
+
+/* "?" help tooltips: classic yellow box. Hover or keyboard focus shows the text in data-tip. */
+.tip {
+  position: relative; display: inline-grid; place-items: center; width: 15px; height: 14px; padding: 0; margin-left: 6px;
+  border: 0; border-radius: 0; background: var(--face); color: var(--fg); box-shadow: var(--raised);
+  font: 700 10px/1 "Microsoft Sans Serif", Tahoma, sans-serif; cursor: help; vertical-align: 1px; text-transform: lowercase; letter-spacing: 0;
+}
+.tip::after {
+  content: attr(data-tip); position: absolute; z-index: 10; top: calc(100% + 4px); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: 240px; padding: 3px 5px;
+  background: var(--tooltip); color: var(--tooltip-fg); border: 1px solid var(--fg);
+  font: 400 11.5px/1.35 "Microsoft Sans Serif", Tahoma, sans-serif; text-align: left; white-space: normal; text-transform: lowercase;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, .35); opacity: 0; pointer-events: none;
+}
+.tip.tip-left::after { left: auto; right: -4px; transform: none; }
+.tip.tip-right::after { left: -4px; transform: none; }
+.tip:hover::after, .tip:focus-visible::after { opacity: 1; }
+
+/* Group box: a grooved frame with its label sitting on the top line */
+.groupbox { position: relative; margin: 14px 0 0; padding: 12px 8px 8px; box-shadow: var(--groove); }
+
+/* ---------- Popup ---------- */
+body.popup { width: 390px; padding: 3px; box-shadow: var(--raised); }
+.popup > :not(header) { margin-left: 6px; margin-right: 6px; }
+.popup header { margin-bottom: 8px; }
+.popup header nav { display: flex; gap: 2px; }
+.popup header .close { margin-left: 2px; font: 700 11px/1 Arial, sans-serif; }
+
+form#manual { display: flex; gap: 6px; align-items: center; }
+.search { position: relative; flex: 1; min-width: 0; }
+.search svg { position: absolute; left: 6px; top: 50%; width: 13px; height: 13px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.search input { padding-left: 23px; }
+
+.guide { position: relative; margin: 16px 6px 0; padding: 12px 8px 8px; box-shadow: var(--groove); }
+.guide h3 { position: absolute; top: -8px; left: 6px; margin: 0; padding: 0 3px; background: var(--face); font-size: 12px; font-weight: 400; }
+.guide ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.guide li { counter-increment: step; display: flex; gap: 7px; margin: 5px 0 0; }
+.guide li::before {
+  content: counter(step); flex: none; display: grid; place-items: center; width: 16px; height: 16px;
+  background: var(--face); box-shadow: var(--raised); font-size: 10px; font-weight: 700;
+}
+
+/* Status panel: sunken box with an icon, like a message dialog */
+.status { position: relative; display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; padding: 8px; background: var(--face); box-shadow: var(--groove); }
+.status .badge-dot { flex: none; width: 20px; height: 20px; display: grid; place-items: center; margin-top: 1px; color: #fff; background: var(--shade); box-shadow: var(--raised); }
+.status .badge-dot svg { width: 12px; height: 12px; }
+.status-text { min-width: 0; }
+.title { font-weight: 700; margin: 0 0 2px; overflow-wrap: anywhere; }
+.title:empty { display: none; }
+.summary { margin: 0; color: var(--fg); }
+.hint { margin: 3px 0 0; color: var(--muted); font-size: 11.5px; }
+.hint:empty { display: none; }
+
+.status[data-state="idle"] .badge-dot, .status[data-state="invalid"] .badge-dot { background: var(--title-a); }
+.status[data-state="found"] .badge-dot { background: var(--ok); }
+.status[data-state="none"] .badge-dot { background: var(--warn); }
+.status[data-state="searching"] .badge-dot { background: var(--busy); }
+.status[data-state="searching"] .badge-dot svg { animation: spin 1s steps(8) infinite; }
+/* Searching: a classic blocky progress bar under the message */
+.status[data-state="searching"] { padding-bottom: 28px; }
+.status[data-state="searching"]::after {
+  content: ""; position: absolute; left: 8px; right: 8px; bottom: 8px; height: 13px; background-color: var(--window); box-shadow: var(--sunken);
+  background-image: repeating-linear-gradient(90deg, var(--busy) 0 8px, transparent 8px 10px);
+  background-size: 40% 7px; background-repeat: no-repeat; background-position: -40% center; background-origin: content-box; padding: 3px;
+  animation: marquee 1.6s steps(20) infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes marquee { from { background-position: -70% center; } to { background-position: 170% center; } }
+@media (prefers-reduced-motion: reduce) { .status .badge-dot svg, .status::after { animation: none !important; } }
+
+h2 { display: flex; align-items: center; font-size: 12px; margin: 12px 0 4px; font-weight: 700; }
+
+/* Results: a white sunken list box; rows turn navy on hover, like a selected item */
+.results { list-style: none; padding: 2px; margin: 8px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; background: var(--window); box-shadow: var(--sunken); }
+.results:empty { display: none; }
+.result a { display: flex; align-items: center; gap: 8px; padding: 4px 6px; color: var(--fg); text-decoration: none; }
+.result a:hover, .result a:focus-visible { background: var(--select); color: var(--select-fg); outline: 1px dotted var(--select-fg); outline-offset: -1px; }
+.result .kind { flex: none; min-width: 38px; text-align: center; padding: 1px 4px; background: var(--face); color: var(--fg); box-shadow: var(--raised); font-size: 10px; font-weight: 700; }
+.result .kind.pdf { color: var(--bad); }
+.result .body { flex: 1; min-width: 0; }
+.result .label { display: block; font-weight: 700; }
+.result .sub { display: block; color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.result a:hover .sub { color: var(--select-fg); }
+.result .arrow { flex: none; color: inherit; }
+.result .arrow svg { width: 12px; height: 12px; display: block; }
+.fallback-list .label { font-weight: 400; }
+.setup-library { margin: 2px; padding: 4px 6px; border: 1px dotted var(--shade); background: var(--tooltip); color: var(--tooltip-fg); font-size: 11.5px; }
+
+details { margin-top: 8px; font-size: 11.5px; }
+details summary { cursor: pointer; display: inline-flex; align-items: center; }
+details summary::marker { content: ""; }
+details summary::before {
+  content: "+"; display: inline-grid; place-items: center; width: 9px; height: 9px; margin-right: 5px;
+  border: 1px solid var(--shade); background: var(--window); color: var(--fg); font: 700 9px/1 Arial, sans-serif;
+}
+details[open] > summary::before { content: "−"; }
+.sources { list-style: none; padding: 4px 6px; margin: 4px 0 0; background: var(--window); box-shadow: var(--sunken); }
+.sources li { display: flex; justify-content: space-between; gap: 12px; padding: 1px 0; }
+.st-found .st { color: var(--ok); font-weight: 700; }
+.st-error .st { color: var(--bad); }
+.st-pending .st { color: var(--muted); font-style: italic; }
+
+/* Footer: status bar with sunken panels */
+.popup footer { display: flex; gap: 2px; margin-top: 10px; font-size: 11px; }
+.popup footer > * { padding: 2px 5px; box-shadow: var(--thin-in); }
+.popup footer > span { flex: 1; }
+.popup footer a { color: var(--fg); }
+
+/* ---------- Full pages (settings, welcome): a window on a teal desktop ---------- */
+body.page { padding: 24px 16px 48px; background: var(--desktop); font-size: 12.5px; }
+.page-wrap { max-width: 660px; margin: 0 auto; padding: 3px 3px 16px; background: var(--face); box-shadow: var(--raised), 3px 3px 0 rgba(0, 0, 0, .3); }
+.page-wrap > :not(.page-head) { margin-left: 14px; margin-right: 14px; }
+.page-head .brand { font-size: 12.5px; }
+.page h1 { font-size: 20px; margin: 14px 0 2px; }
+.lead { color: var(--muted); margin: 0 0 6px; font-size: 13px; }
+
+.card { position: relative; margin: 22px 0 0; padding: 16px 12px 12px; box-shadow: var(--groove); }
+.card > h2:first-child { position: absolute; top: -9px; left: 8px; margin: 0; padding: 0 4px; background: var(--face); font-weight: 400; font-size: 12.5px; }
+.card h2 { font-size: 12.5px; }
+
+.page label { display: block; font-weight: 700; margin-top: 12px; }
+.page label:first-of-type { margin-top: 0; }
+.page label + p, .page .help { margin: 1px 0 5px; color: var(--muted); font-size: 12px; }
+.page label.check { display: flex; gap: 6px; align-items: center; font-weight: 400; margin-top: 6px; }
+.field-row { display: flex; gap: 6px; align-items: center; }
+.field-row .button { flex: none; min-width: 60px; }
+
+/* Beginner's guide to library links */
+.howto { margin: 10px 0 4px; background: var(--window); box-shadow: var(--sunken); font-size: 12.5px; }
+.howto > summary { padding: 5px 8px; font-weight: 700; }
+.howto-body { padding: 0 12px 10px; }
+.howto-body h3 { font-size: 12.5px; margin: 12px 0 3px; padding: 1px 4px; background: linear-gradient(90deg, var(--title-a), transparent); color: var(--title-fg); }
+.howto-body p { margin: 5px 0; }
+.howto-body ol { margin: 5px 0; padding-left: 20px; }
+.howto-body ol > li { margin: 5px 0; }
+.howto-body ul { margin: 3px 0; padding-left: 18px; }
+.howto-body ul li { margin: 2px 0; color: var(--muted); }
+.tipline { color: var(--muted); }
+.toggles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0 12px; }
+.save-bar { position: sticky; bottom: 0; display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 6px 8px; background: var(--face); box-shadow: var(--raised); }
+#saved { color: var(--muted); }
+
+/* Welcome page */
+.hero { text-align: center; padding: 18px 0 4px; }
+.hero .logo { width: 64px; height: 64px; }
+.hero h1 { font-size: 24px; margin-top: 8px; }
+.hero .lead { max-width: 470px; margin: 4px auto 0; }
+.steps { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+.steps > li { counter-increment: step; display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--shade); box-shadow: inset 0 1px var(--hilite); }
+.steps > li:first-child { border-top: 0; box-shadow: none; padding-top: 2px; }
+.steps > li::before {
+  content: counter(step); display: grid; place-items: center; width: 24px; height: 24px;
+  background: var(--face); box-shadow: var(--raised); font-weight: 700;
+}
+.steps h3 { margin: 3px 0 2px; font-size: 13px; }
+.steps p { margin: 0; color: var(--muted); }
+.kbd { display: inline-flex; align-items: center; gap: 3px; padding: 0 5px; background: var(--face); box-shadow: var(--raised); color: var(--fg); font-size: 11.5px; white-space: nowrap; }
+.kbd svg { width: 11px; height: 11px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.dot { width: 10px; height: 10px; display: inline-block; box-shadow: var(--raised); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 18px 0 0; }
+.fine { text-align: center; color: var(--muted); font-size: 11.5px; margin-top: 14px; }

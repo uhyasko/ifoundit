@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ifoundit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+  <header>
+    <div class="brand">
+      <img class="logo" src="icons/icon-128.png" alt="">
+      ifoundit
+    </div>
+    <nav>
+      <a class="icon-btn" href="#" id="open-help" title="how ifoundit works" aria-label="How ifoundit works">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4"/><path d="M12 17h.01"/></svg>
+      </a>
+      <a class="icon-btn" href="#" id="open-settings" title="settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </a>
+      <button type="button" class="icon-btn close" id="close-popup" title="close" aria-label="Close">✕</button>
+    </nav>
+  </header>
+
+  <form id="manual">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="doi" placeholder="Paste a DOI or article link" aria-label="DOI or article link" autocomplete="off">
+    </div>
+    <button class="primary" type="submit">Find</button>
+  </form>
+
+  <div id="status" class="status" data-state="idle">
+    <div class="badge-dot" aria-hidden="true" id="status-icon"></div>
+    <div class="status-text">
+      <p id="title" class="title"></p>
+      <p id="summary" class="summary" role="status">Reading this page…</p>
+      <p id="hint" class="hint"></p>
+    </div>
+  </div>
+
+  <section id="guide" class="guide" hidden>
+    <h3>How to use ifoundit</h3>
+    <ol>
+      <li><span>Open a journal article's page (or its DOI link).</span></li>
+      <li><span>Click the ifoundit icon in your toolbar.</span></li>
+      <li><span>Pick a free, legal copy, or use the library and author options if none exists.</span></li>
+    </ol>
+    <p class="hint">No article handy? <button type="button" class="linkish" id="try-example">Try an example</button></p>
+  </section>
+
+  <section id="found" hidden>
+    <ul id="results" class="results"></ul>
+    <details>
+      <summary>Sources checked<button type="button" class="tip tip-right" data-tip="ifoundit asks several open-access databases (Unpaywall, OpenAlex, Europe PMC, arXiv and more) at the same time. You can turn sources on or off in Settings." aria-label="About sources">?</button></summary>
+      <ul id="sources" class="sources"></ul>
+    </details>
+  </section>
+
+  <section id="fallback" hidden>
+    <h2>Other ways to get it<button type="button" class="tip tip-right" data-tip="Links to your library (set it up in Settings), interlibrary loan, and a ready-made email asking the author for a copy. Authors can almost always share their own papers." aria-label="About other ways">?</button></h2>
+    <ul id="fallback-links" class="results fallback-list"></ul>
+  </section>
+
+  <footer>
+    <span>Only legal, open-access copies</span>
+    <a href="#" id="open-welcome">Getting started</a>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

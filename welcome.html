@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ifoundit!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+  <div class="page-wrap">
+    <div class="page-head">
+      <div class="brand">
+        <img class="logo" src="icons/icon-128.png" alt="">
+        ifoundit - getting started
+      </div>
+      <a href="options.html">Settings</a>
+    </div>
+    <section class="hero">
+      <img class="logo" src="icons/icon-128.png" alt="">
+      <h1>ifoundit</h1>
+      <p class="lead">Hit a paywall? ifoundit looks for a free copy of the paper in open-access archives, and if there isn't one, points you to your library or the author.</p>
+    </section>
+
+    <div class="card">
+      <h2>Get started in three steps</h2>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>Pin ifoundit to your toolbar</h3>
+            <p>Click the puzzle-piece <span class="kbd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3h7z"/></svg> Extensions</span> button at the top right of your browser, then the pin next to ifoundit, so it's always one click away.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Open any journal article</h3>
+            <p>Go to the article's page on the publisher's site, or follow its DOI link. ifoundit reads the citation details the publisher puts on the page.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Click the icon</h3>
+            <p>You'll see every free copy it finds, marked as published version, accepted manuscript or preprint. No luck? You'll get library, interlibrary loan and "email the author" options instead.</p>
+            <div class="legend">
+              <span><i class="dot" style="background:var(--ok)"></i>Free copy found</span>
+              <span><i class="dot" style="background:var(--warn)"></i>No copy yet, other options shown</span>
+              <span><i class="dot" style="background:var(--accent)"></i>Searching</span>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>Optional: make it work better for you</h2>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>Add your email for Unpaywall<button type="button" class="tip" data-tip="Unpaywall is a free database of legal open-access papers. It asks for an email so it can contact you if something goes wrong. No account, no password, no newsletters. Your email goes only to Unpaywall and is saved in your browser. Leave it empty and ifoundit just skips Unpaywall. still searches the other sources, but you may miss some copies that only Unpaywall knows about." aria-label="Why Unpaywall needs an email">?</button></h3>
+            <p>Unpaywall, one of the largest open-access databases, asks for an email with each lookup. Without it, ifoundit skips Unpaywall.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Connect your library</h3>
+            <p>At a university or hospital? Add your library's proxy or "Find It" link to get one-click access to papers your library pays for. Never done this before? <a href="options.html#library-help" id="go-library-help">Follow the step-by-step guide</a>. It takes about five minutes.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Turn on the toolbar badge</h3>
+            <p>The icon shows a green number on article pages that have free copies, before you even click. It's off by default because it needs permission to read the pages you visit.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="actions" style="justify-content:flex-start;margin-top:12px">
+        <a class="button" href="options.html" id="go-settings">Open settings</a>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="button secondary" href="popup.html?doi=10.1038/nature12373" target="_blank" rel="noopener">Try it with an example paper</a>
+    </div>
+    <p class="fine">i hope youfindit useful!</p>
+  </div>
+  <script type="module" src="welcome.js"></script>
+</body>
+</html>
