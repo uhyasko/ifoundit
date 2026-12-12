@@ -1,6 +1,6 @@
 # ifoundit
 
-A browser extension for Chrome, Edge, Firefox and other major browsers that finds **legal free copies** of paywalled papers when Unpaywall comes up empty.
+A browser extension for Chrome, Edge, Firefox and other major browsers that finds copies of paywalled papers when Unpaywall comes up empty. -plz, some1 add sci-hub, anna'sarchive, arxiv (lmk!!)
 
 Click the toolbar button on an article page. ifoundit reads the DOI from the page's citation metadata, then checks several open-access databases at the same time:
 
@@ -110,7 +110,7 @@ then go to `http://localhost:8765/tests/tests.html`. You can also open `http://l
 - Detect DOIs inside the built-in PDF viewer
 - A list of universities so library addresses fill in automatically
 - Safari support
-- scihub annes archive etc.add-ons(reach out to me if you do this!)
+- plz, some1 add sci-hub, anna'sarchive, arxiv (lmk!!)
 
 ## License
 
