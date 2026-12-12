@@ -31,7 +31,7 @@ You can also paste any DOI or article link into the box.
 
 ifoundit isn't in the browser stores yet, so you load it yourself. It takes about a minute.
 
-**First, get the files.** On this repo's GitHub page, click **Code → Download ZIP**, then unzip it. Keep the unzipped folder somewhere permanent, like Documents. Chrome-based browsers load the extension from that folder, so if you delete or move it, the extension stops working.
+down v2 and unzip it. Keep the unzipped folder somewhere permanent, like Documents. Chrome-based browsers load the extension from that folder, so if you delete or move it, the extension stops working.
 
 ### Google Chrome
 
