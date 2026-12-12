@@ -27,10 +27,6 @@ You can also paste any DOI or article link into the box.
 
 **Optional toolbar badge.** Turn it on in Settings, and the icon shows how many free copies exist as soon as you open an article, before you click.
 
-## What it does not do
-
-It doesn't bypass logins, use Sci-Hub or LibGen, or scrape publisher sites. Those domains are blocked even if a source lists them.
-
 ## Install
 
 ifoundit isn't in the browser stores yet, so you load it yourself. It takes about a minute.
@@ -114,6 +110,7 @@ then go to `http://localhost:8765/tests/tests.html`. You can also open `http://l
 - Detect DOIs inside the built-in PDF viewer
 - A list of universities so library addresses fill in automatically
 - Safari support
+- scihub annes archive etc.add-ons(reach out to me if you do this!)
 
 ## License
 
